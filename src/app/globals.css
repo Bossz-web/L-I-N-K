@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap');
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #09090b;
+    color: #f4f4f5;
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #09090b; }
+  ::-webkit-scrollbar-thumb { background: #52525b; border-radius: 2px; }
+
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  /* Cursor */
+  .custom-cursor {
+    width: 12px;
+    height: 12px;
+    background: #6ee7b7;
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: difference;
+  }
+
+  .cursor-ring {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgba(110, 231, 183, 0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, opacity 0.2s;
+  }
+
+  .is-hovering .custom-cursor { width: 20px; height: 20px; }
+  .is-hovering .cursor-ring { width: 52px; height: 52px; opacity: 0.5; }
+
+  /* Hero grid bg */
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(110, 231, 183, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(110, 231, 183, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  /* Hero badge pulsing dot */
+  .badge-dot::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6ee7b7;
+    margin-right: 8px;
+    animation: pulse2 2s infinite;
+  }
+
+  /* Scroll line animation */
+  .scroll-line {
+    position: relative;
+    overflow: hidden;
+    width: 40px;
+    height: 1px;
+    background: #71717a;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    left: -100%;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: #6ee7b7;
+    animation: scrollLine 2s ease infinite;
+  }
+
+  /* Outline text */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(244, 244, 245, 0.5);
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* Project card top accent line */
+  .project-card-accent::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--card-accent);
+    border-radius: 20px 20px 0 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card-accent:hover::before { opacity: 1; }
+
+  .accent-web2 { --card-accent: linear-gradient(90deg, #60a5fa, #a78bfa); }
+  .accent-web3 { --card-accent: linear-gradient(90deg, #6ee7b7, #60a5fa); }
+  .accent-full { --card-accent: linear-gradient(90deg, #a78bfa, #f472b6); }
+  .accent-tools { --card-accent: linear-gradient(90deg, #fb923c, #f472b6); }
+}
+
+@layer utilities {
+  .font-syne { font-family: 'Syne', sans-serif; }
+  .font-dm-mono { font-family: 'DM Mono', monospace; }
+  .font-instrument { font-family: 'Instrument Serif', serif; }
+}
