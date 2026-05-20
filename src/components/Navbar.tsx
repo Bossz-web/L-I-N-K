@@ -7,7 +7,7 @@ const links = [
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
-  { href: "#web3", label: "Web3" },
+  // { href: "#web3", label: "Web3" },
 ];
 
 export default function Navbar() {
@@ -23,12 +23,11 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-[100] px-[5vw] h-16 flex items-center justify-between border-b border-white/[0.07] backdrop-blur-xl transition-all duration-300 ${
-          scrolled ? "bg-[#09090b]/95" : "bg-[#09090b]/80"
-        }`}
+        className={`fixed top-0 left-0 right-0 z-[100] px-[5vw] h-16 flex items-center justify-between border-b border-white/[0.07] backdrop-blur-xl transition-all duration-300 ${scrolled ? "bg-[#09090b]/95" : "bg-[#09090b]/80"
+          }`}
       >
         <Link href="#" className="text-[18px] font-extrabold text-zinc-100 no-underline tracking-tight">
-          lo<span className="text-emerald-300">.</span>dev
+          Ololade<span className="text-emerald-300">_</span>
         </Link>
 
         {/* Desktop links */}
@@ -52,19 +51,20 @@ export default function Navbar() {
 
         {/* Hamburger */}
         <button
-          className="md:hidden flex flex-col gap-[5px] cursor-none bg-transparent border-none p-0"
-          onClick={() => setMenuOpen(true)}
-          aria-label="Open menu"
+          className={`md:hidden flex flex-col gap-[5px] cursor-none border-none p-2 rounded-lg transition-colors duration-200 ${menuOpen ? "bg-emerald-300/10" : "bg-transparent"
+            }`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
         >
-          <span className="w-6 h-0.5 bg-zinc-100 rounded block" />
-          <span className="w-6 h-0.5 bg-zinc-100 rounded block" />
-          <span className="w-6 h-0.5 bg-zinc-100 rounded block" />
+          <span className={`w-6 h-0.5 rounded block transition-colors duration-200 ${menuOpen ? "bg-emerald-300" : "bg-zinc-100"}`} />
+          <span className={`w-6 h-0.5 rounded block transition-colors duration-200 ${menuOpen ? "bg-emerald-300" : "bg-zinc-100"}`} />
+          <span className={`w-6 h-0.5 rounded block transition-colors duration-200 ${menuOpen ? "bg-emerald-300" : "bg-zinc-100"}`} />
         </button>
       </nav>
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="fixed inset-0 z-[99] bg-[#09090b]/97 flex flex-col items-center justify-center gap-8">
+        <div className="fixed inset-0 z-[99] bg-[#09090b] flex flex-col items-center justify-center gap-8">
           <button
             className="absolute top-5 right-[5vw] text-[28px] text-zinc-400 cursor-none bg-transparent border-none"
             onClick={() => setMenuOpen(false)}

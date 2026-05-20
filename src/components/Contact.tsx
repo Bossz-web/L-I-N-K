@@ -1,20 +1,36 @@
 "use client";
 import { useState } from "react";
 import SectionLabel from "./SectionLabel";
+import { HiOutlineMail } from "react-icons/hi";
+import { FaGithub, FaXTwitter } from "react-icons/fa6";
+import { HiOutlineDownload } from "react-icons/hi";
 
 const CONTACT_LINKS = [
-  { icon: "✉", label: "Email", value: "lolade@email.com", href: "mailto:loladeinioluwa@email.com" },
-  { icon: "⌨", label: "GitHub", value: "github.com/lolade", href: "https://Bossz-web" },
-  // { icon: "💼", label: "LinkedIn", value: "linkedin.com/in/lolade", href: "https://linkedin.com/in/" },
-  { icon: "𝕏", label: "Twitter / X", value: "@lolade_dev", href: "https://x.com/anon_jamaal" },
+  {
+    icon: <HiOutlineMail size={18} />,
+    label: "Email",
+    value: "kolawolepsalmson@gmail.com",
+    href: "mailto:kolawolepsalmson@gmail.com",
+  },
+  {
+    icon: <FaGithub size={18} />,
+    label: "GitHub",
+    value: "github.com/Bossz-web",
+    href: "https://github.com/Bossz-web",
+  },
+  {
+    icon: <FaXTwitter size={18} />,
+    label: "Twitter / X",
+    value: "@Ololade_dev",
+    href: "https://x.com/Ololade_dev",
+  },
 ];
 
 const PROJECT_TYPES = [
-  "Web2 Frontend (Next.js / React)",
-  "Web3 / DeFi Interface",
-  "NFT Marketplace / Platform",
   "Fintech Application",
+  "Web Frontend (Next.js / React)",
   "Full-Time Role",
+  "Freelance / Contract",
   "Other",
 ];
 
@@ -44,20 +60,27 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-[120px] px-[5vw] relative">
+
+      {/* Section header */}
+      <div className="reveal mb-16">
+        <SectionLabel>Contact</SectionLabel>
+        <h2 className="text-[clamp(32px,4vw,52px)] font-extrabold tracking-[-2px] leading-[1.1] mb-4">
+          Let&apos;s build something{" "}
+          <em className="font-instrument italic font-normal text-zinc-500">great</em> together
+        </h2>
+        <p className="text-[16px] text-zinc-500 leading-[1.7] max-w-[520px]">
+          Open for freelance projects, full-time roles and interesting collaborations. I respond
+          within 24 hours.
+        </p>
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-start">
 
-        {/* Left — info */}
-        <div className="reveal">
-          <SectionLabel>Contact</SectionLabel>
-          <h2 className="text-[clamp(32px,4vw,52px)] font-extrabold tracking-[-2px] leading-[1.1] mb-5">
-            Let&apos;s build something{" "}
-            <em className="font-instrument italic font-normal text-zinc-500">great</em> together
-          </h2>
-          <p className="text-[16px] text-zinc-500 leading-[1.7] mb-10">
-            Open for freelance projects, full-time roles and interesting collaborations. I respond
-            within 24 hours.
-          </p>
-          <div className="flex flex-col gap-4">
+        {/* Left — links + resume */}
+        <div className="reveal flex flex-col gap-6">
+
+          {/* Contact links */}
+          <div className="flex flex-col gap-3">
             {CONTACT_LINKS.map((l) => (
               <a
                 key={l.label}
@@ -66,7 +89,7 @@ export default function Contact() {
                 rel="noreferrer"
                 className="hover-target flex items-center gap-3.5 px-5 py-4 bg-[#1c1c1f] border border-white/[0.07] rounded-xl no-underline text-zinc-100 transition-all duration-200 hover:border-emerald-300 hover:translate-x-1 group"
               >
-                <div className="w-9 h-9 rounded-lg bg-[#18181b] flex items-center justify-center text-[16px] flex-shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-[#18181b] flex items-center justify-center text-emerald-300 flex-shrink-0">
                   {l.icon}
                 </div>
                 <div>
@@ -79,6 +102,27 @@ export default function Contact() {
               </a>
             ))}
           </div>
+
+          {/* Resume download */}
+          <a
+            href="/Lolade_Resume.pdf"
+            download="Lolade_Resume.pdf"
+            className="hover-target flex items-center justify-between gap-3.5 px-5 py-4 bg-emerald-300/5 border border-emerald-300/20 rounded-xl no-underline text-zinc-100 transition-all duration-200 hover:border-emerald-300 hover:bg-emerald-300/10 group"
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="w-9 h-9 rounded-lg bg-emerald-300/10 flex items-center justify-center text-emerald-300 flex-shrink-0">
+                <HiOutlineDownload size={18} />
+              </div>
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.08em] text-zinc-500">Resume</div>
+                <div className="text-[14px] font-semibold">Download CV</div>
+              </div>
+            </div>
+            <span className="text-[12px] font-medium px-3 py-1.5 bg-emerald-300/10 border border-emerald-300/20 rounded-lg text-emerald-300 group-hover:bg-emerald-300 group-hover:text-[#09090b] transition-all duration-200">
+              PDF ↓
+            </span>
+          </a>
+
         </div>
 
         {/* Right — form */}
@@ -122,7 +166,7 @@ export default function Contact() {
               <select
                 value={form.type}
                 onChange={(e) => setForm((f) => ({ ...f, type: e.target.value }))}
-                className="bg-[#1c1c1f] border border-white/[0.13] rounded-xl px-4 py-3 text-zinc-100 font-sans text-[14px] outline-none transition-all duration-200 focus:border-emerald-300 focus:shadow-[0_0_0_3px_rgba(110,231,183,0.12)]"
+                className="bg-[#1c1c1f] border border-white/[0.13] rounded-xl px-4 py-4 text-zinc-100 font-sans text-[14px] outline-none transition-all duration-200 focus:border-emerald-300 focus:shadow-[0_0_0_3px_rgba(110,231,183,0.12)]"
               >
                 <option value="" className="bg-[#18181b]">Select a project type...</option>
                 {PROJECT_TYPES.map((t) => (

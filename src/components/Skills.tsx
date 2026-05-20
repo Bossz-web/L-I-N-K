@@ -1,29 +1,31 @@
 import SectionLabel from "./SectionLabel";
+import { HiOutlineLightningBolt, HiOutlineCreditCard } from "react-icons/hi";
+import { TbTools } from "react-icons/tb";
 
 const SKILLS = [
   {
-    icon: "⚡",
-    name: "Web2 Frontend",
+    icon: <HiOutlineLightningBolt />,
+    name: "Web Frontend",
     desc: "Production-grade Next.js applications with SSR, ISR, and App Router. Performance-first with Core Web Vitals optimisation.",
-    tags: ["Next.js 14", "React 18", "TypeScript", "Tailwind", "Zustand", "React Query"],
+    tags: ["Next.js 14", "React 18", "TypeScript", "Tailwind CSS", "Zustand", "React Query"],
     color: "web2",
     iconBg: "bg-blue-400/10",
     delay: "",
   },
   {
-    icon: "🔗",
-    name: "Web3 & DeFi",
-    desc: "Wallet integrations, on-chain reads/writes, DeFi protocol UIs, NFT marketplaces and DAO governance dashboards.",
-    tags: ["Ethers.js", "wagmi", "viem", "RainbowKit", "Solidity", "The Graph"],
-    color: "web3",
+    icon: <HiOutlineCreditCard />,
+    name: "Fintech UIs",
+    desc: "Multi-currency dashboards, transaction flows, KYC verification, authentication systems and real-time balance management.",
+    tags: ["REST APIs", "WebAuthn", "JWT", "OAuth", "React Hook Form", "Zod"],
+    color: "fintech",
     iconBg: "bg-emerald-300/10",
     delay: "reveal-delay-1",
   },
   {
-    icon: "🛠",
+    icon: <TbTools />,
     name: "Tooling & APIs",
-    desc: "REST and GraphQL API integration, auth flows (WebAuthn, OAuth, JWT), CI/CD pipelines and deployment strategies.",
-    tags: ["Node.js", "Axios", "GraphQL", "WebAuthn", "Vercel", "Docker"],
+    desc: "REST and GraphQL API integration, auth flows, CI/CD pipelines, deployment strategies and mobile-first development.",
+    tags: ["Node.js", "Axios", "GraphQL", "Vercel", "Capacitor", "Git"],
     color: "tools",
     iconBg: "bg-orange-400/10",
     delay: "reveal-delay-2",
@@ -39,8 +41,8 @@ export default function Skills() {
         <em className="font-instrument italic font-normal text-zinc-500">to the table</em>
       </h2>
       <p className="reveal reveal-delay-2 text-[16px] text-zinc-500 max-w-[560px] leading-[1.7] mb-16">
-        A full-spectrum frontend developer with deep roots in modern web standards and
-        blockchain-native development patterns.
+        A frontend developer with deep roots in modern web standards,
+        fintech product development and production-grade UI engineering.
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

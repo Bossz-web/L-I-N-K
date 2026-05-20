@@ -1,18 +1,35 @@
+import { FaGithub, FaXTwitter, FaLinkedinIn } from "react-icons/fa6";
+
 const SOCIALS = [
-  { icon: "⌨", href: "https://github.com/", label: "GitHub" },
-  { icon: "𝕏", href: "https://twitter.com/", label: "Twitter" },
-  { icon: "💼", href: "https://linkedin.com/in/", label: "LinkedIn" },
+  {
+    icon: <FaGithub />,
+    href: "https://github.com/",
+    label: "GitHub",
+  },
+  {
+    icon: <FaXTwitter />,
+    href: "https://x.com/Anon_jamaal/",
+    label: "Twitter",
+  },
+  {
+    icon: <FaLinkedinIn />,
+    href: "https://www.linkedin.com/in/inioluwa-kolawole-ab68bb405?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    label: "LinkedIn",
+  },
 ];
 
 export default function Footer() {
   return (
     <footer className="px-[5vw] py-12 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-6">
       <div className="text-[20px] font-extrabold text-zinc-100">
-        lo<span className="text-emerald-300">.</span>dev
+        Ololade<span className="text-emerald-300">_</span>
       </div>
+
       <div className="text-[13px] text-zinc-600">
-        © {new Date().getFullYear()} Lolade · Built with Next.js &amp; Tailwind CSS
+        © {new Date().getFullYear()} Lolade · Built with Next.js &amp;
+        Tailwind CSS
       </div>
+
       <div className="flex gap-3">
         {SOCIALS.map((s) => (
           <a

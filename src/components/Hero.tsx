@@ -2,10 +2,10 @@
 import { useEffect, useRef } from "react";
 
 const STATS = [
-  { num: 3, suffix: "+", label: "Years Building" },
-  { num: 20, suffix: "+", label: "Projects Shipped" },
-  { num: 10, suffix: "+", label: "DApps Integrated" },
-  { num: null, suffix: "∞", label: "Coffees Consumed" },
+  { num: 2, suffix: "+", label: "Years Building" },
+  // { num: 20, suffix: "+", label: "Projects Shipped" },
+ { num: 100, suffix: "+", label: "APIs Integrated" },
+  { num: null, suffix: "∞", label: "Bugs Fixed" },
 ];
 
 function animateNumber(el: HTMLElement, target: number, suffix: string) {
@@ -73,10 +73,8 @@ export default function Hero() {
         {/* Subtitle */}
         <p className="animate-fade-slide-up-2 text-[clamp(16px,2vw,20px)] text-zinc-500 max-w-[600px] mt-6 mb-12 font-normal leading-[1.7]">
           I build{" "}
-          <strong className="text-zinc-100 font-semibold">pixel-perfect interfaces</strong> and{" "}
-          <strong className="text-zinc-100 font-semibold">on-chain experiences</strong> — bridging
-          Web2 speed with Web3 trust. Currently specialising in Next.js fintech apps and DeFi/dApp
-          frontends.
+          <strong className="text-zinc-100 font-semibold">pixel-perfect interfaces</strong>
+          {" "}— specialising in fintech UIs with React/Next.js, TypeScript, and Tailwind CSS.
         </p>
 
         {/* CTAs */}

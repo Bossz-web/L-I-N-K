@@ -22,7 +22,7 @@ export default function Home() {
           <Skills />
           <Projects />
           <Experience />
-          <Web3 />
+          {/* <Web3 /> */}
           <Contact />
         </main>
         <Footer />
