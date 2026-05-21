@@ -1,3 +1,4 @@
+"use client";
 import SectionLabel from "./SectionLabel";
 
 const EXPERIENCE = [

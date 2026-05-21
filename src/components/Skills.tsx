@@ -1,3 +1,4 @@
+"use client";
 import SectionLabel from "./SectionLabel";
 import { HiOutlineLightningBolt, HiOutlineCreditCard } from "react-icons/hi";
 import { TbTools } from "react-icons/tb";

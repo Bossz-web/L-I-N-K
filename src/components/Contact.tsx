@@ -5,6 +5,8 @@ import { HiOutlineMail } from "react-icons/hi";
 import { FaGithub, FaXTwitter } from "react-icons/fa6";
 import { HiOutlineDownload } from "react-icons/hi";
 
+const [loading, setLoading] = useState(false)
+
 const CONTACT_LINKS = [
   {
     icon: <HiOutlineMail size={18} />,
@@ -21,8 +23,8 @@ const CONTACT_LINKS = [
   {
     icon: <FaXTwitter size={18} />,
     label: "Twitter / X",
-    value: "@Ololade_dev",
-    href: "https://x.com/Ololade_dev",
+    value: "@Anon_jamaal",
+    href: "https://x.com/anon_jamaal",
   },
 ];
 
@@ -49,13 +51,34 @@ export default function Contact() {
     setTimeout(() => setToast((t) => ({ ...t, show: false })), 4000);
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!form.name || !form.email || !form.message) {
       showToast("Please fill in all required fields.", false);
       return;
     }
-    showToast(`Thanks ${form.name}! I'll get back to you soon.`, true);
-    setForm({ name: "", email: "", type: "", message: "" });
+
+    setLoading(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        showToast(`Thanks ${form.name}! I'll get back to you soon.`, true);
+        setForm({ name: "", email: "", type: "", message: "" });
+      } else {
+        showToast("Something went wrong. Please try again.", false);
+      }
+    } catch (err) {
+      console.error("Contact form error:", err);
+      showToast("Something went wrong. Please try again.", false);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -190,9 +213,10 @@ export default function Contact() {
 
             <button
               onClick={handleSubmit}
-              className="mt-2 w-full py-[14px] bg-emerald-300 text-[#09090b] font-sans text-[14px] font-bold rounded-[10px] border-none cursor-none transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(110,231,183,0.25)] active:translate-y-0"
+              disabled={loading}
+              className="mt-2 w-full py-[14px] bg-emerald-300 disabled:opacity-50 ..."
             >
-              Send Message →
+              {loading ? "Sending..." : "Send Message →"}
             </button>
           </div>
         </div>
@@ -200,9 +224,8 @@ export default function Contact() {
 
       {/* Toast */}
       <div
-        className={`fixed bottom-10 right-10 z-[9999] flex items-center gap-2.5 px-5 py-3.5 bg-[#1c1c1f] rounded-xl text-[14px] font-medium transition-all duration-300 border ${
-          toast.success ? "border-emerald-300/40" : "border-orange-400/40"
-        } ${toast.show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2.5 pointer-events-none"}`}
+        className={`fixed bottom-10 right-10 z-[9999] flex items-center gap-2.5 px-5 py-3.5 bg-[#1c1c1f] rounded-xl text-[14px] font-medium transition-all duration-300 border ${toast.success ? "border-emerald-300/40" : "border-orange-400/40"
+          } ${toast.show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2.5 pointer-events-none"}`}
       >
         <span className={toast.success ? "text-emerald-300" : "text-orange-400"}>
           {toast.success ? "✓" : "⚠"}

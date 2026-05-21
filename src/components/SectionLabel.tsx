@@ -1,3 +1,4 @@
+"use client";
 interface SectionLabelProps {
   children: React.ReactNode;
   className?: string;
